@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NanoSystems x BHY Phone: بروتوكول السيطرة الرقمية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reset.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/theme/black.min.css" id="theme">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-blue: #00f3ff;
+            --neon-purple: #9d00ff;
+            --dark-bg: #0a0a0f;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --success-green: #00ff88;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--dark-bg);
+            color: #fff;
+        }
+
+        .reveal .slides {
+            text-align: right;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .reveal h1,
+        .reveal h2,
+        .reveal h3,
+        .reveal h4 {
+            font-family: 'Cairo', sans-serif;
+            font-weight: 900;
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
+            text-transform: none;
+        }
+
+        .reveal h1 {
+            font-size: 1.8em !important;
+            margin-bottom: 10px;
+        }
+
+        .reveal h2 {
+            font-size: 1.4em !important;
+            margin-bottom: 10px;
+        }
+
+        .reveal h3 {
+            font-size: 1.1em !important;
+            margin-bottom: 5px;
+        }
+
+        .reveal h4 {
+            font-size: 0.9em !important;
+            margin-bottom: 5px;
+        }
+
+        .reveal p,
+        .reveal li {
+            font-size: 0.7em !important;
+            line-height: 1.2 !important;
+            margin-bottom: 5px !important;
+        }
+
+        .highlight-blue {
+            color: var(--neon-blue);
+            text-shadow: 0 0 15px var(--neon-blue);
+        }
+
+        .highlight-purple {
+            color: var(--neon-purple);
+            text-shadow: 0 0 15px var(--neon-purple);
+        }
+
+        .highlight-green {
+            color: var(--success-green);
+            text-shadow: 0 0 10px var(--success-green);
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            border-radius: 8px;
+            padding: 5px 10px;
+            margin: 2px 0;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.4);
+            border-color: var(--neon-blue);
+        }
+
+        /* Ecosystem Grid */
+        .ecosystem-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5px;
+            margin-top: 2px;
+        }
+
+        /* Targets List */
+        .target-list {
+            list-style: none;
+            padding: 0;
+            font-size: 0.75em;
+            margin-top: 2px;
+        }
+
+        .target-list li {
+            margin-bottom: 4px;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
+            padding-bottom: 2px;
+        }
+
+        .target-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* Interactive Tabs */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: transparent;
+            color: #fff;
+            border: 1px solid var(--neon-purple);
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active,
+        .tab-btn:hover {
+            background: var(--neon-purple);
+            box-shadow: 0 0 15px var(--neon-purple);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Pricing Table */
+        .pricing-container {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            margin-top: 2px;
+        }
+
+        .price-card {
+            flex: 1;
+            background: var(--glass-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 5px 10px;
+            text-align: center;
+        }
+
+        .price-card.recommended {
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 25px rgba(0, 243, 255, 0.2);
+            transform: scale(1.05);
+        }
+
+        .price-card ul {
+            list-style: none;
+            padding: 0;
+            font-size: 0.7em;
+            text-align: right;
+        }
+
+        .price-card li {
+            margin-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 5px;
+        }
+
+        .btn-glow {
+            display: inline-block;
+            background: transparent;
+            color: #fff;
+            border: 2px solid var(--neon-blue);
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 900;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .btn-glow:hover {
+            background: var(--neon-blue);
+            color: #000;
+            box-shadow: 0 0 20px var(--neon-blue);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .timeline {
+            position: relative;
+            padding-right: 15px;
+            text-align: right;
+            border-right: 2px solid var(--neon-purple);
+            font-size: 0.9em;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 5px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            right: -37px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            background: var(--neon-blue);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        .kpi-box {
+            display: inline-block;
+            background: rgba(0, 243, 255, 0.1);
+            border: 1px solid var(--neon-blue);
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+            color: var(--neon-blue);
+            margin-right: 5px;
+        }
+
+        /* Watermark */
+        .watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70vmin;
+            max-width: 800px;
+            opacity: 0.05;
+            z-index: -1;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="reveal">
+        <!-- Persistent Logo Watermark -->
+        <img src="./logo.png" alt="NanoSystems Logo" class="watermark">
+
+        <div class="slides">
+
+            <!-- Slide 1: Welcome / The Hook -->
+            <section data-transition="zoom">
+                <h1 style="font-size: 2.5em;">بروتوكول <span class="highlight-blue">السيطرة الرقمية</span></h1>
+                <h2>NanoSystems <span style="color: #555;">x</span> BHY Phone</h2>
+                <p>خطة السيطرة على سوق الهواتف في جربة، مدنين، وتطاوين بالأرقام الاستهدافية.</p>
+                <div style="margin-top: 50px;">
+                    <p style="font-size: 0.6em; color: #888;">استخدم الأسهم ⬅️ ➡️ للتنقل</p>
+                </div>
+            </section>
+
+            <!-- Slide 2: Why Us? -->
+            <section data-transition="slide">
+                <h2 class="highlight-purple">علاش NanoSystems؟</h2>
+                <p style="font-size: 0.8em; margin-bottom: 30px;">برشا عباد تبيعلك الـ <span style="color:red;">Vanity
+                        Metrics</span> (جامات فارغة). نحنا نبيعو الـ <span class="highlight-green">Results &
+                        Conversions</span>.</p>
+
+                <div class="glass-card fragment fade-up">
+                    <h4 style="margin: 0;">📉 خفض تكلفة الاستحواذ المباشر (CPA)</h4>
+                    <p style="font-size: 0.65em; margin-top: 10px;">عوض تصرف 10 دينارات باش يجيك ميساج، باش نهبطوا السوم
+                        لأدنى مستوى في الجنوب التونسي بخوارزمية ميتا المتقدمة.</p>
+                </div>
+
+                <div class="glass-card fragment fade-up">
+                    <h4 style="margin: 0;">🎯 استهداف النية الشرائية (High-Intent)</h4>
+                    <p style="font-size: 0.65em; margin-top: 10px;">نستهدفو العبد اللّي الشاشة متاعو مكسرة ليوم، أو
+                        اللّي يلوج على آيفون في جربة، موش اللّي يبرتاجي في التصاور.</p>
+                </div>
+
+                <div class="glass-card fragment fade-up">
+                    <h4 style="margin: 0;">🚀 الهيمنة المتعددة (Omnichannel)</h4>
+                    <p style="font-size: 0.65em; margin-top: 10px;">باش نكونو موجودين وين يحط الكليون عينو (Facebook,
+                        TikTok, IG, Google).</p>
+                </div>
+            </section>
+
+            <!-- Slide 3: The Ecosystem Deep Dive -->
+            <section data-transition="slide">
+                <h2>أهدافنا في كل <span class="highlight-blue">بلاتفورم</span></h2>
+                <p style="font-size: 0.6em;">أش باش نهبطو كونتونو، وشنيا الأرقام اللّي باش نوصلولها.</p>
+
+                <div class="ecosystem-grid">
+                    <div class="glass-card fragment fade-up">
+                        <h4 style="color: #1877F2; margin-bottom: 5px;">Facebook (آلة البيع)</h4>
+                        <ul class="target-list">
+                            <li><span class="kpi-box">المحتوى:</span> 3-4 بوستات في الجمعة (إعلانات وتصاور سلعة).</li>
+                            <li><span class="kpi-box">طريقة العمل:</span> Broad Targeting + اختبار الكرياتيف.</li>
+                            <li><span class="kpi-box">الهدف (KPI):</span> أكثر من <span class="highlight-green">50
+                                    ميساج/أسبوع</span>. تكلفة (CPE) تحت الدينار.</li>
+                        </ul>
+                    </div>
+
+                    <div class="glass-card fragment fade-up">
+                        <h4 style="color: #E1306C; margin-bottom: 5px;">Instagram (الفيترينة)</h4>
+                        <ul class="target-list">
+                            <li><span class="kpi-box">المحتوى:</span> 2 Reels بريميوم + 2 Carousels.</li>
+                            <li><span class="kpi-box">طريقة العمل:</span> جودة تصوير لكتالوج VIP.</li>
+                            <li><span class="kpi-box">الهدف (KPI):</span> <span class="highlight-green">+10K
+                                    مشاهدة</span> للريلز المحلي وتفاعل 15% للستوري.</li>
+                        </ul>
+                    </div>
+
+                    <div class="glass-card fragment fade-up">
+                        <h4 style="color: #000; text-shadow: 0 0 5px #fff; margin-bottom: 5px;">TikTok (الهيمنة
+                            الفيروسية)</h4>
+                        <ul class="target-list">
+                            <li><span class="kpi-box">المحتوى:</span> 3 فيديوهات قصيرة فالجمعة (ASMR، كواليس).</li>
+                            <li><span class="kpi-box">طريقة العمل:</span> Dwell Time والتسويق لتريندات الشباب.</li>
+                            <li><span class="kpi-box">الهدف (KPI):</span> ضرب التراند وبناء <span
+                                    class="highlight-green">+50K مشاهدة</span> في 100 يوم.</li>
+                        </ul>
+                    </div>
+
+                    <div class="glass-card fragment fade-up">
+                        <h4 style="color: #34A853; margin-bottom: 5px;">GMB (أطباء قوقل)</h4>
+                        <ul class="target-list">
+                            <li><span class="kpi-box">المحتوى:</span> تحيين (Update) أسبوعي + الرد على التقييمات.</li>
+                            <li><span class="kpi-box">طريقة العمل:</span> توظيف مدروس للكلمات المفتاحية (SEO Local).
+                            </li>
+                            <li><span class="kpi-box">الهدف (KPI):</span> ترتيب <span class="highlight-green">#1</span>
+                                بالبحث المحلي وزيادة 300% طلبات سير.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 4: 100-Day Strategy -->
+            <section data-transition="slide">
+                <h2 class="highlight-purple">خطة الطريق <span class="highlight-blue">للسيطرة</span> (100 يوم)</h2>
+
+                <div class="timeline" style="font-size: 0.65em;">
+                    <div class="timeline-item fragment fade-up">
+                        <h4 class="highlight-blue" style="margin-bottom: 5px;">يوم 1 للـ 15: غسيل المرحلة الباردة (Cold
+                            Start Phase)</h4>
+                        <p>تهبيط محتوى أورجانيك مكثف على الباجات. الهدف الأساسي تصليح הـ Metadata وتسخين حسابات
+                            الإعلانات، باش نتجنبو غلاء הـ CPM والحظر. الهدف خلق تفاعل أولي مستقر.</p>
+                    </div>
+
+                    <div class="timeline-item fragment fade-up">
+                        <h4 class="highlight-purple" style="margin-bottom: 5px;">يوم 16 للـ 45: استراتيجية الحجم (Volume
+                            & Video Velocity)</h4>
+                        <p>نطلقو بروتوكول المحتوى القصير: فيديوهات (Reels + TikTok) قصيرة. الهدف جلب <strong>مشاهدات
+                                محلية عالية</strong> عبر هندسة وقت البقاء (Dwell Time)، وتسجيل زوار الشاشة (Retargeting
+                            Pixel).</p>
+                    </div>
+
+                    <div class="timeline-item fragment fade-up">
+                        <h4 class="highlight-blue" style="margin-bottom: 5px;">يوم 46 للـ 70: إطلاق قنابل الـ
+                            Micro-Budget</h4>
+                        <p>نشعلوا الإعلانات الموجهة بدقة. نستهدفوا العباد اللّي تفرجو أكثر من 3 ثواني في المرحلة
+                            السابقة. الهدف: تحويل زوار المرحلة السابقة لـ <strong>محادثات شراء حقيقية (Leads)</strong>
+                            سوم الكونفرسيون طايح خاطر العبد يعرفنا ديجا.</p>
+                    </div>
+
+                    <div class="timeline-item fragment fade-up">
+                        <h4 class="highlight-green" style="margin-bottom: 5px;">يوم 71 للـ 100: السيطرة، التكبير،
+                            والتكرار (Scaling & Domination)</h4>
+                        <p>نعملو Vertical & Horizontal Scaling للبوستات الرابحة. ندخلو في مرحلة مصفوفة الحقيقة. الهدف:
+                            استقرار تدفق الكليونات (تدفق يومي لطلبات التصليح والمبيعات متأتية مباشرة من المنصات) لمنع
+                            إرهاق الإعلان.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 5: Technical Details (Tabs) -->
+            <section data-transition="slide">
+                <h2>أسرارنا <span class="highlight-purple">التقنية</span> للنجاح</h2>
+                <p style="font-size: 0.6em;">علاش NanoSystems تنجح وين يفشلوا الهواة؟ هذي تقنياتنا.</p>
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="showTab(1)">مصفوفة الحقيقة (Truth Matrix)</button>
+                    <button class="tab-btn" onclick="showTab(2)">صدمة أول 3 ثواني</button>
+                    <button class="tab-btn" onclick="showTab(3)">علاج הـ High CPM</button>
+                </div>
+
+                <div id="tab1" class="tab-content active glass-card">
+                    <h4>كاشف الخسارة (The Truth Matrix)</h4>
+                    <p style="font-size: 0.7em; line-height: 1.6;">نحنا نقيسو نجاح الحملة بـ 4 أرقام حرجة (KPIs):<br>
+                        1. <strong>CPM (تكلفة ظهور الألف):</strong> لازم يكون طايح. كان طالع معناها ميتا ما تثقش في
+                        محتوانا.<br>
+                        2. <strong>Outbound CTR (نسبة النقر للظهور):</strong> لازم يفوت 1.5%. كان طايح، الكرياتيف يتبدل
+                        ديركت.<br>
+                        3. <strong>Cost Per Lead / Messaging Connection:</strong> التكلفة الحقيقية لجيبان الكليون
+                        للبوتيك.<br>
+                        4. <strong>Frequency:</strong> ما نفوتوش 3.5 مشاهدات للعبد في الجمعة باش ما يحسناش Spam.</p>
+                </div>
+
+                <div id="tab2" class="tab-content glass-card">
+                    <h4>الـ Dwell Time وصدمة الـ Hook</h4>
+                    <p style="font-size: 0.7em; line-height: 1.6;">الخوارزمية (Algorithm) تعبد حاجة اسمها وقت البقاء.
+                        فيديوهات الـ Reels متاعنا مصممة بهندسة بصرية باش العبد يحبس الـ Scroll في أول 3 ثواني (Hook).
+                        كان نسبة التفاعل تفوت المعدل التاريخي في أول 30 دقيقة كي نهبطو البوست، ميتا تتحل وتصنع Reach
+                        أورجانيك بالمجان، فنوفروا ميزانية الإعلان.</p>
+                </div>
+
+                <div id="tab3" class="tab-content glass-card">
+                    <h4>حل مشكل الـ CPM العالي والميزانية المخنوقة</h4>
+                    <p style="font-size: 0.7em; line-height: 1.6;">المنافسين يقسمو ميزانية صغرونة على برشا اهتمامات
+                        (Detailed Targeting)، فيوحلوا في "مرحلة التعلم" (Learning Phase) وتغلى عليهم الإعلانات. نحنا
+                        نعملو <strong>Broad Targeting</strong> (استهداف جربي محلي كامل)، ونخليو <strong>المحتوى
+                            الموجه</strong> هو إلّي يُفلتر الكليونات، فهكاكة الـ AI يتعلم بسرعة ويسخن البيكسل.</p>
+                </div>
+            </section>
+
+            <!-- Slide 6: Pricing Packs -->
+            <section data-transition="slide">
+                <h2>باقات <span class="highlight-blue">الشراكة والتنفيذ</span></h2>
+                <p style="font-size: 0.6em;">إنت تختار الباكيج اللّي يواتي حجم التطور اللّي تلوج عليه.</p>
+
+                <div class="pricing-container">
+                    <div class="price-card">
+                        <h3 style="font-size: 1.2em;">البداية الذكية</h3>
+                        <p style="color: var(--neon-purple); font-size: 0.8em;">(Starter Mix)</p>
+                        <ul>
+                            <li>✔️ إدارة ذكية للإعلانات والاستهداف</li>
+                            <li>✔️ بناء <strong>4 فيديوهات</strong> محترفة شهريا</li>
+                            <li>✔️ الرد على الرسائل والكومنتارات</li>
+                            <li>✔️ تحسين الـ CPA للمبيعات</li>
+                        </ul>
+                    </div>
+
+                    <div class="price-card recommended">
+                        <div
+                            style="background: var(--neon-blue); color: #000; font-size: 0.6em; font-weight: bold; border-radius: 10px; padding: 2px; margin-bottom: 10px; display: inline-block;">
+                            🔥 الكومبو الأقوى (Growth)</div>
+                        <h3 style="font-size: 1.2em;">النمو الشامل</h3>
+                        <p style="color: var(--neon-blue); font-size: 0.8em;">(Advanced Mix)</p>
+                        <ul>
+                            <li>✔️ هندسة إدارة الإعلانات المعقدة بالداتا</li>
+                            <li>✔️ بناء <strong>12 فيديو تصوير ومونتاج</strong> شهريا</li>
+                            <li>✔️ إغلاق المبيعات (Closing) في الشات</li>
+                            <li>✔️ تحسين الـ GMB الخاص بالمحل</li>
+                        </ul>
+                    </div>
+
+                    <div class="price-card">
+                        <h3 style="font-size: 1.2em;">الروبوت האוטומטי</h3>
+                        <p style="color: #aaa; font-size: 0.8em;">(Full Digital Takeover)</p>
+                        <ul>
+                            <li>✔️ سيطرة كلية على المنصات الأربعة</li>
+                            <li>✔️ بناء <strong>+30 محتوى شهريا</strong> Premium</li>
+                            <li>✔️ فريق كلووزينغ يجاوب 24/7</li>
+                            <li>✔️ تقارير Analytics مفصلة</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 7: Dictionary -->
+            <section data-transition="slide">
+                <h2 class="highlight-purple">قاموس <span class="highlight-blue">السيطرة</span></h2>
+                <p style="font-size: 0.6em;">تبسيط للمصطلحات التقنية اللّي نستعملوها باش نكبرو مدخولك.</p>
+                <div class="glass-card" style="text-align: right; padding: 15px;">
+                    <ul class="target-list" style="column-count: 2; column-gap: 20px; font-size: 0.75em;">
+                        <li><strong class="highlight-blue">CPA (تكلفة الاستحواذ):</strong> قداش نصرفو باش نجيبو كليون
+                            يشري.</li>
+                        <li><strong class="highlight-blue">High-Intent:</strong> كليون "سخون" نيتو يشري ولا يصلّح ديركت.
+                        </li>
+                        <li><strong class="highlight-blue">Omnichannel:</strong> التواجد في المنصات الكل باش الكليون ما
+                            يهربش.</li>
+                        <li><strong class="highlight-blue">CPE / Messaging Connection:</strong> قداش تتكلف الرسالة اللّي
+                            توصلك.</li>
+                        <li><strong class="highlight-blue">SEO Local:</strong> تطلع رقم واحد في بحث ڨوڨل في منطقة جربة.
+                        </li>
+                        <li><strong class="highlight-blue">CPM:</strong> سوم عرض الإعلان لـ 1000 شخص، كان طالع ميتا
+                            تعاقب فينا.</li>
+                        <li><strong class="highlight-blue">Outbound CTR:</strong> نسبة العباد اللّي كليكاو على إعلانك.
+                        </li>
+                        <li><strong class="highlight-blue">Cost Per Lead:</strong> تكلفة جيبان كليون خلاك نومروه باش
+                            تكلمو.</li>
+                        <li><strong class="highlight-blue">Matrix (المصفوفة):</strong> خريطة الأرقام اللّي نتبعوها باش
+                            ما تخسرش فلوسك.</li>
+                        <li><strong class="highlight-blue">Broad (استهداف واسع):</strong> نخليو الذكاء الاصطناعي يلقى
+                            الشاري وحدو.</li>
+                        <li><strong class="highlight-blue">Retargeting:</strong> إعلانات تطارد العبد اللّي ديجا تفرج
+                            فينا.</li>
+                        <li><strong class="highlight-blue">GMB:</strong> بروفايل محلك الرسمي في خريطة و بحث ڨوڨل.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Slide 8: CTA / Irresistible Offer -->
+            <section data-transition="zoom">
+                <h2 class="highlight-purple">قنبلة <span style="color: #fff;">الاختبار</span> الأول</h2>
+                <div class="glass-card" style="margin-top: 40px; padding: 40px;">
+                    <h3>Audit استراتيجي باختراق الداتا</h3>
+                    <p style="font-size: 0.8em; margin: 20px 0;">أول خطوة بيناتنا، بتخفيض ومخاطرة شبه معدومة (Minimum
+                        Risk)، نعطيوك Audit شامل.</p>
+                    <p style="font-size: 0.7em;">نحللو صفحاتك ومنافسيك في جربة... نوريوك الـ <span
+                            class="highlight-blue">CPM الحقيقي</span>... والفلوس اللّي ضايعة... والفرصة اللّي باش تفكها!
+                    </p>
+                    <a href="#" class="btn-glow">هايا نبداو السيطرة الرقمية؟ 🚀</a>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.js"></script>
+    <script>
+        Reveal.initialize({
+            hash: true,
+            controls: true,
+            progress: true,
+            center: true,
+            transition: 'slide'
+        });
+
+        function showTab(tabId) {
+            // Hide all contents
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            // Deactivate all buttons
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+
+            // Show selected content and activate button
+            document.getElementById('tab' + tabId).classList.add('active');
+            let buttons = document.querySelectorAll('.tab-btn');
+            buttons[tabId - 1].classList.add('active');
+        }
+    </script>
+</body>
+
+</html>
